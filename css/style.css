@@ -1,0 +1,146 @@
+/* LUCKY POCKET · 스타일 */
+:root{
+  --bg:#F4F5EC; --card:#FDFCF7; --line:#DFE3D3; --chip:#E7EBDC; --chip-2:#DCE3CF;
+  --green:#2B5640; --green-2:#3F7656; --leaf:#4E8A5E; --ink:#1F3328; --muted:#7C8578;
+  --gold:#C9A64A; --gold-2:#F1DE9C;
+  --font:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{
+  font-family:var(--font);color:var(--ink);min-height:100vh;overflow-x:hidden;
+  background:radial-gradient(ellipse at 50% 0%, #FBFBF3 0%, var(--bg) 60%) fixed;
+  letter-spacing:-.01em;
+}
+main{max-width:440px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 28px) 20px 56px}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+
+/* ---------- HEADER ---------- */
+header{text-align:center}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.22em;color:var(--muted)}
+.clover{width:58px;margin:18px auto 10px;display:block;transform-origin:50% 60%}
+.clover.spin{animation:spin .9s cubic-bezier(.3,1.4,.5,1)}
+h1{font-size:26px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.sub{font-size:14px;color:var(--muted);margin-top:6px}
+.event{display:none;margin:14px auto 0;width:fit-content;padding:6px 12px;border-radius:999px;
+  background:var(--gold-2);color:#6B5210;font-size:12px;font-weight:700}
+.event.show{display:block;animation:pop .5s ease}
+
+/* ---------- LUCK CARD ---------- */
+.stage{perspective:1000px;margin-top:24px}
+.luck{
+  --t-bg:var(--card);--t-line:var(--line);--t-accent:var(--muted);
+  position:relative;background:var(--t-bg);border:1px solid var(--t-line);border-radius:22px;
+  padding:20px 22px 22px;min-height:220px;display:flex;flex-direction:column;
+  box-shadow:0 1px 0 rgba(255,255,255,.8) inset, 0 12px 30px rgba(43,86,64,.07);
+  transition:box-shadow .4s, background-color .4s, border-color .4s;
+}
+.luck.flip{animation:flip .6s ease}
+.luck-top{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.12em;color:var(--muted)}
+.msg{
+  flex:1;display:flex;align-items:center;justify-content:center;text-align:center;
+  font-size:21px;font-weight:700;line-height:1.5;word-break:keep-all;text-wrap:balance;padding:14px 4px;letter-spacing:-.02em;
+}
+.msg.small{font-size:19px}
+.foot{text-align:center;font-size:12px;color:var(--t-accent);transition:color .4s}
+
+/* 테마별 색: 오늘의 행운 / 무대 오르기 전 / 조금 지친 날 / 오늘의 칭찬 */
+#label{color:var(--t-accent);font-weight:700;transition:color .4s}
+.luck[data-theme="luck"]  {--t-bg:#F5F8F0;--t-line:#DCE5D3;--t-accent:#3F7656}
+.luck[data-theme="stage"] {--t-bg:#F8F2ED;--t-line:#EADDD2;--t-accent:#9A6650}
+.luck[data-theme="tired"] {--t-bg:#F0F4F3;--t-line:#D9E3E1;--t-accent:#4C7175}
+.luck[data-theme="praise"]{--t-bg:#F7F5EA;--t-line:#E6E1C8;--t-accent:#7F7642}
+
+/* 등급별 */
+.luck[data-tier="legend"]{
+  border-color:transparent;
+  background:linear-gradient(var(--card),var(--card)) padding-box,
+             linear-gradient(120deg,#E5C460,#FFF4C7,#D3A93E,#FFF0B5,#E5C460) border-box;
+  border:2px solid transparent;background-size:100% 100%,300% 300%;animation:shimmer 3s linear infinite;
+  box-shadow:0 12px 36px rgba(201,166,74,.35);
+}
+
+/* ---------- BUTTONS ---------- */
+.primary{
+  width:100%;margin-top:14px;padding:18px;border-radius:16px;background:var(--green);color:#fff;
+  font-size:16px;font-weight:700;box-shadow:0 6px 16px rgba(43,86,64,.22);transition:transform .12s, background .2s;
+}
+.primary:active{transform:scale(.98);background:#234733}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.chip{
+  padding:15px 8px;border-radius:14px;background:var(--chip);color:var(--green);font-size:14px;font-weight:700;
+  transition:transform .12s, background .2s;
+}
+.chip:active{transform:scale(.97);background:var(--chip-2)}
+.chip[data-mood="stage"] {background:#EFE2D8;color:#86533F}
+.chip[data-mood="tired"] {background:#DFE9E7;color:#3E5F63}
+.chip[data-mood="praise"]{background:#ECE8D3;color:#6B6332}
+.chip[data-mood]:active{filter:brightness(.95)}
+
+/* 편지 아코디언 */
+.fold{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.fold-row{width:100%;display:flex;align-items:center;gap:8px;padding:16px 18px;font-size:14px;font-weight:700;color:var(--green);text-align:left}
+.fold-row .tri{font-size:10px;transition:transform .3s}
+.fold-row .dday{margin-left:auto;font-size:12px;color:var(--muted);font-weight:600}
+.fold.open .tri{transform:rotate(90deg)}
+.fold-body{max-height:0;overflow:hidden;transition:max-height .5s ease}
+.fold.open .fold-body{max-height:900px}
+.fold-body .letter-img{display:block;width:100%;height:auto;padding:4px 16px 20px;mix-blend-mode:multiply}
+.fold-body .letter-text, .fold-body p:not([class]){padding:2px 20px 22px;font-size:15px;line-height:1.9;white-space:pre-line;word-break:keep-all;color:#2D3F33}
+
+.note{text-align:center;font-size:12px;color:var(--muted);margin-top:22px}
+
+/* 워리스톤 */
+.stone-wrap{position:relative;-webkit-user-select:none;user-select:none;display:flex;flex-direction:column;align-items:center;gap:12px;padding:6px 10px 22px}
+.fold-body .stone-desc{padding:0;line-height:1.5;font-size:min(14px, calc((100vw - 70px) / 21.5));white-space:nowrap;color:var(--muted);text-align:center;word-break:keep-all}
+.stone{
+  --w:0;width:168px;height:132px;position:relative;touch-action:none;cursor:grab;margin-top:14px;
+  border-radius:52% 48% 46% 54% / 58% 56% 44% 42%;
+  background:radial-gradient(ellipse at 32% 26%, rgba(255,255,255,.75), transparent 38%),
+             radial-gradient(ellipse at 50% 60%, rgba(255,184,140,calc(var(--w)*.75)), transparent 62%),
+             linear-gradient(160deg,#C4DCC6,#8DB394 70%,#7AA383);
+  box-shadow:inset -6px -9px 16px rgba(40,80,55,.18),0 10px 20px rgba(43,86,64,.16),
+             0 0 calc(var(--w)*40px) rgba(255,170,110,calc(var(--w)*.6));
+  transition:transform .2s;
+}
+.stone.rub{animation:squish .35s ease-in-out infinite alternate}
+.stone.done{animation:hop .6s cubic-bezier(.3,1.6,.5,1)}
+.stone svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.face{opacity:0;transition:opacity .25s}
+.stone[data-face="worry"] .f-worry,.stone[data-face="calm"] .f-calm,
+.stone[data-face="happy"] .f-happy,.stone[data-face="done"] .f-done{opacity:1}
+.blush{opacity:calc(.15 + var(--w)*.85)}
+.sprout{transform-origin:84px 6px;animation:sway 2.4s ease-in-out infinite}
+.stone.rub .sprout{animation-duration:.5s}
+.heart{position:absolute;font-size:18px;pointer-events:none;animation:heartUp 1.4s ease-out forwards}
+@keyframes squish{0%{transform:scale(1.03,.97) rotate(-2deg)}100%{transform:scale(.97,1.03) rotate(2deg)}}
+@keyframes hop{0%{transform:translateY(0)}40%{transform:translateY(-18px) scale(1.04)}100%{transform:none}}
+@keyframes sway{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@keyframes heartUp{0%{opacity:0;transform:translateY(0) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translateY(-70px) scale(1.1)}}
+.meter{width:170px;height:5px;border-radius:9px;background:var(--chip);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--leaf),var(--gold));transition:width .15s}
+.fold-body .stone-msg{padding:0;line-height:1.5;font-size:14px;font-weight:600;text-align:center;min-height:42px;word-break:keep-all}
+/* 다 문질렀을 때: 돌멩이 말풍선 */
+.stone.done ~ .meter{display:none}
+.fold-body .stone-msg.said{
+  position:relative;margin-top:6px;padding:14px 20px;border-radius:18px;min-height:0;
+  background:var(--green);color:#fff;font-size:16px;font-weight:700;line-height:1.5;
+  box-shadow:0 8px 18px rgba(43,86,64,.22);animation:bubble .45s cubic-bezier(.3,1.5,.5,1);
+}
+.fold-body .stone-msg.said::before{
+  content:"";position:absolute;left:50%;top:-8px;width:16px;height:16px;margin-left:-8px;
+  background:var(--green);transform:rotate(45deg);border-radius:3px;
+}
+@keyframes bubble{0%{opacity:0;transform:translateY(-6px) scale(.85)}100%{opacity:1;transform:none}}
+
+footer{text-align:center;margin-top:34px;font-size:12px;color:var(--muted);line-height:1.9}
+
+/* ---------- TOAST / CONFETTI ---------- */
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,30px);
+  background:var(--green);color:#fff;padding:11px 18px;border-radius:999px;font-size:13px;font-weight:600;opacity:0;transition:.3s;z-index:30;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@keyframes spin{0%{transform:rotate(0) scale(1)}50%{transform:rotate(200deg) scale(1.15)}100%{transform:rotate(360deg) scale(1)}}
+@keyframes flip{0%{transform:rotateX(0)}50%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes shimmer{0%{background-position:0 0,0% 50%}100%{background-position:0 0,300% 50%}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4F5EC">
+<meta name="format-detection" content="telephone=no">
+<title>LUCKY POCKET</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="css/style.css?v=5">
+</head>
+<body>
+<main>
+  <header>
+    <svg class="clover" id="clover" viewBox="-40 -40 80 92" aria-hidden="true">
+      <path d="M2 4 Q10 26 4 50" stroke="#3F7656" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <g fill="#4A8158">
+        <path id="leaf" d="M0 0 C-15 -6 -23 -22 -13 -31 C-7 -36 0 -32 0 -25 C0 -32 7 -36 13 -31 C23 -22 15 -6 0 0Z"/>
+        <use href="#leaf" transform="rotate(90)"/><use href="#leaf" transform="rotate(180)"/><use href="#leaf" transform="rotate(270)"/>
+      </g>
+    </svg>
+    <p class="event" id="event"></p>
+  </header>
+
+  <div class="stage">
+    <article class="luck" id="luck" data-tier="" data-theme="luck">
+      <div class="luck-top"><span id="label">TODAY'S LUCK</span><span id="date"></span></div>
+      <p class="msg" id="msg">오늘은 어떤 행운이<br>기다리고 있을까?</p>
+      <p class="foot" id="foot">2027년에도 모든 행운은 네 편.</p>
+    </article>
+  </div>
+
+  <button class="primary" id="drawBtn">오늘의 행운 뽑기 🍀</button>
+  <div class="grid">
+    <button class="chip" data-mood="stage">무대 오르기 전</button>
+    <button class="chip" data-mood="tired">조금 지친 날</button>
+    <button class="chip" data-mood="praise">오늘의 칭찬</button>
+    <button class="chip" id="saveBtn">이미지로 간직하기</button>
+  </div>
+
+  <div class="fold" id="stoneFold">
+    <button class="fold-row" id="stoneRow"><span class="tri">▶</span>걱정 문지르기 돌<span class="dday">걱정될 때</span></button>
+    <div class="fold-body">
+      <div class="stone-wrap">
+        <p class="stone-desc">걱정되는 일을 떠올리면서 돌멩이를 살살 문질러 줘.</p>
+        <div class="stone" id="stone" data-face="worry" role="button" aria-label="워리스톤">
+          <svg viewBox="0 0 168 132" aria-hidden="true">
+            <g class="sprout">
+              <path d="M84 8 Q85 -2 84 -6" stroke="#4E8A5E" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <path d="M84 -4 C76 -10 70 -6 72 -1 C75 2 81 0 84 -4Z" fill="#5E9B6C"/>
+              <path d="M84 -4 C92 -10 98 -6 96 -1 C93 2 87 0 84 -4Z" fill="#6FAE7C"/>
+            </g>
+            <ellipse class="blush" cx="47" cy="78" rx="11" ry="6.5" fill="#F4A3A3"/>
+            <ellipse class="blush" cx="121" cy="78" rx="11" ry="6.5" fill="#F4A3A3"/>
+            <g fill="none" stroke="#2C3F33" stroke-width="3.2" stroke-linecap="round">
+              <g class="face f-worry">
+                <path d="M52 52 L66 46"/><path d="M116 52 L102 46"/>
+                <circle cx="61" cy="63" r="4.6" fill="#2C3F33" stroke="none"/><circle cx="107" cy="63" r="4.6" fill="#2C3F33" stroke="none"/>
+                <path d="M74 83 Q79 78 84 83 Q89 88 94 83"/>
+              </g>
+              <g class="face f-calm">
+                <circle cx="61" cy="63" r="4.8" fill="#2C3F33" stroke="none"/><circle cx="107" cy="63" r="4.8" fill="#2C3F33" stroke="none"/>
+                <circle cx="62.6" cy="61.4" r="1.5" fill="#fff" stroke="none"/><circle cx="108.6" cy="61.4" r="1.5" fill="#fff" stroke="none"/>
+                <path d="M77 79 Q84 85 91 79"/>
+              </g>
+              <g class="face f-happy">
+                <path d="M54 66 Q61 57 68 66"/><path d="M100 66 Q107 57 114 66"/>
+                <path d="M76 78 Q84 87 92 78"/>
+              </g>
+              <g class="face f-done">
+                <path d="M54 66 Q61 57 68 66"/><path d="M100 66 Q107 57 114 66"/>
+                <path d="M74 76 Q84 92 94 76 Z" fill="#2C3F33"/>
+                <path d="M79 82 Q84 88 89 82" stroke="#F08A8A" stroke-width="3"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="meter"><i id="stoneMeter"></i></div>
+        <p class="stone-msg" id="stoneMsg">돌멩이가 걱정이 많아 보여요.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="fold" id="letter">
+    <button class="fold-row" id="letterRow"><span class="tri">▶</span>2027년을 시작하는 작은 편지</button>
+    <div class="fold-body" id="letterBody"></div>
+  </div>
+
+
+  <footer>
+    정신없이 어디에 두고 오더라도,<br>행운만큼은 알아서 따라갈 테니까. 🍀<br>
+    <span id="tapCount"></span>
+  </footer>
+</main>
+<div class="toast" id="toast"></div>
+<label id="hapticLabel" aria-hidden="true" style="position:fixed;left:-9999px;opacity:0;pointer-events:none"><input type="checkbox" switch id="hapticSwitch" tabindex="-1"></label>
+
+<script src="js/messages.js?v=3"></script>
+<script src="js/app.js?v=8"></script>
+</body>
+</html>
