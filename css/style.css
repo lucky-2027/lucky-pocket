@@ -21,9 +21,18 @@ header{text-align:center}
 .clover.spin{animation:spin .9s cubic-bezier(.3,1.4,.5,1)}
 h1{font-size:26px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
 .sub{font-size:14px;color:var(--muted);margin-top:6px}
-.event{display:none;margin:14px auto 0;width:fit-content;padding:6px 12px;border-radius:999px;
-  background:var(--gold-2);color:#6B5210;font-size:12px;font-weight:700}
-.event.show{display:block;animation:pop .5s ease}
+/* 특별한 날 배지: 빛나면서 눌러보라고 손짓 */
+.event{display:none;margin:14px auto 0;width:fit-content;padding:8px 16px;border-radius:999px;
+  background:linear-gradient(110deg,#F1DE9C 0%,#FFF6D6 45%,#F1DE9C 60%,#EBCF79 100%);background-size:250% 100%;
+  color:#6B5210;font-size:13px;font-weight:800;cursor:pointer;position:relative;
+  box-shadow:0 0 0 0 rgba(233,196,92,.55),0 4px 12px rgba(201,166,74,.25);
+  animation:pop .5s ease, eventGlow 2.2s ease-in-out .5s infinite, eventShine 3s linear infinite}
+.event.show{display:block}
+.event:active{transform:scale(.96)}
+.event.opened{animation:pop .5s ease, eventShine 3s linear infinite;box-shadow:0 4px 12px rgba(201,166,74,.25)}
+@keyframes eventGlow{0%,100%{box-shadow:0 0 0 0 rgba(233,196,92,.55),0 4px 12px rgba(201,166,74,.25)}
+  50%{box-shadow:0 0 0 9px rgba(233,196,92,0),0 4px 18px rgba(201,166,74,.45)}}
+@keyframes eventShine{0%{background-position:100% 0}100%{background-position:-150% 0}}
 
 /* ---------- LUCK CARD ---------- */
 .stage{perspective:1000px;margin-top:24px}
@@ -49,11 +58,13 @@ h1{font-size:26px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
 .luck[data-theme="stage"] {--t-bg:#F8F2ED;--t-line:#EADDD2;--t-accent:#9A6650}
 .luck[data-theme="tired"] {--t-bg:#F0F4F3;--t-line:#D9E3E1;--t-accent:#4C7175}
 .luck[data-theme="praise"]{--t-bg:#F7F5EA;--t-line:#E6E1C8;--t-accent:#7F7642}
+.luck[data-theme="jujeop"]{--t-bg:#F7F0F1;--t-line:#E8D7DB;--t-accent:#93596A}
+.luck[data-theme="special"]{--t-bg:#FBF6E4;--t-line:#E9D9A6;--t-accent:#9C7A1E}
 
 /* 등급별 */
 .luck[data-tier="legend"]{
   border-color:transparent;
-  background:linear-gradient(var(--card),var(--card)) padding-box,
+  background:linear-gradient(var(--t-bg),var(--t-bg)) padding-box,
              linear-gradient(120deg,#E5C460,#FFF4C7,#D3A93E,#FFF0B5,#E5C460) border-box;
   border:2px solid transparent;background-size:100% 100%,300% 300%;animation:shimmer 3s linear infinite;
   box-shadow:0 12px 36px rgba(201,166,74,.35);
@@ -74,6 +85,16 @@ h1{font-size:26px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
 .chip[data-mood="stage"] {background:#EFE2D8;color:#86533F}
 .chip[data-mood="tired"] {background:#DFE9E7;color:#3E5F63}
 .chip[data-mood="praise"]{background:#ECE8D3;color:#6B6332}
+.chip[data-mood="jujeop"]{background:#EFE1E4;color:#7E4656}
+
+/* 카드 오른쪽 아래 저장 아이콘 (뭔가 뽑은 뒤에 나타나요) */
+.save-btn{position:absolute;right:14px;bottom:12px;width:34px;height:34px;border-radius:50%;
+  display:grid;place-items:center;color:var(--t-accent);background:rgba(255,255,255,.65);
+  border:1px solid var(--t-line);opacity:0;pointer-events:none;transform:scale(.8);
+  transition:opacity .3s, transform .3s, color .4s, border-color .4s}
+.save-btn svg{width:17px;height:17px}
+.luck.has-card .save-btn{opacity:1;pointer-events:auto;transform:none}
+.save-btn:active{transform:scale(.9)}
 .chip[data-mood]:active{filter:brightness(.95)}
 
 /* 편지 아코디언 */
