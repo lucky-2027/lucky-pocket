@@ -41,10 +41,28 @@ $(function () {
     stage:  { label: "BEFORE THE STAGE", bg: "#F8F2ED", line: "#EADDD2", accent: "#9A6650" },
     tired:  { label: "TAKE A BREATH",    bg: "#F0F4F3", line: "#D9E3E1", accent: "#4C7175" },
     praise: { label: "COMPLIMENT",       bg: "#F7F5EA", line: "#E6E1C8", accent: "#7F7642" },
+    jujeop: { label: "JUJEOP",           bg: "#F7F0F1", line: "#E8D7DB", accent: "#93596A" },
+    special:{ label: "SPECIAL DAY",      bg: "#FBF6E4", line: "#E9D9A6", accent: "#9C7A1E" },
   };
 
-  const LUCK_FOOT  = "2027년에도 모든 행운은 네 편.";
+  const LUCK_FOOT  = "오늘 운 다 너 거임";
   const STONE_GOAL = 2400;   // 워리스톤을 다 문지르기까지 필요한 거리(px)
+
+
+  /* ---------------------------------------------------------
+     1-1. 테스트용 주소 옵션 (만드는 사람 확인용, 받는 사람은 쓸 일 없어요)
+       ?date=2027-02-13   그 날짜인 것처럼 동작 (생일·설날·1월 1일 테스트)
+       ?reset             이 폰에 저장된 기록(본 문장·태그 횟수 등) 초기화
+       ?taps=99           태그 횟수를 99로 맞춤 → 다음 ?tap 이 100번째
+       여러 개 같이 쓰기: ?date=2027-02-13&reset
+     --------------------------------------------------------- */
+  const params = new URLSearchParams(location.search);
+  const testDate = /^\d{4}-\d{2}-\d{2}$/.test(params.get("date") || "") ? params.get("date") : null;
+
+  // 오늘 날짜 (테스트 날짜가 있으면 그 날짜)
+  function now() {
+    return testDate ? new Date(testDate + "T09:00:00") : new Date();
+  }
 
 
   /* ---------------------------------------------------------
@@ -76,7 +94,7 @@ $(function () {
   }
 
   // 오늘 날짜를 2026-12-16 형태로
-  function dateKey(d = new Date()) {
+  function dateKey(d = now()) {
     const pad = (n) => String(n).padStart(2, "0");
     return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   }
@@ -145,32 +163,61 @@ $(function () {
   /* ---------------------------------------------------------
      3. NFC 태그 감지 (태그 URL 끝에 ?tap 을 붙여 두세요)
      --------------------------------------------------------- */
-  const fromTag = new URLSearchParams(location.search).has("tap");
+  // 테스트: 기록 초기화
+  if (params.has("reset")) {
+    try {
+      Object.keys(localStorage)
+        .filter((key) => key.startsWith("lp_"))
+        .forEach((key) => localStorage.removeItem(key));
+    } catch (e) {}
+  }
+
+  // 테스트: 태그 횟수 맞추기
+  if (params.has("taps")) {
+    store.set("taps", parseInt(params.get("taps"), 10) || 0);
+  }
+
+  const fromTag = params.has("tap");
   let taps = store.get("taps", 0);
 
   if (fromTag) {
     taps += 1;
     store.set("taps", taps);
-    history.replaceState(null, "", location.pathname);   // 새로고침해도 중복으로 세지 않게
+  }
+
+  // 한 번만 처리할 옵션(tap · reset · taps)은 주소에서 지워요
+  // → 새로고침해도 중복으로 세지 않게. 테스트 날짜(date)는 남겨둬요
+  if (fromTag || params.has("reset") || params.has("taps")) {
+    const keep = testDate ? "?date=" + testDate : "";
+    history.replaceState(null, "", location.pathname + keep);
+  }
+
+  // 테스트 날짜로 보는 중이면 알려주기
+  if (testDate) {
+    setTimeout(() => toast(`🧪 테스트 날짜: ${testDate}`), 400);
   }
 
 
   /* ---------------------------------------------------------
      4. 특별한 날 (생일 · 설날 · 1월 1일)
+        그날은 클로버 아래 배지가 빛나고, 누르면 그날 메시지가 카드에 나와요
+        (오늘의 행운 뽑기 등 다른 버튼은 평소와 똑같이 동작)
      --------------------------------------------------------- */
   const specialDay = (() => {
     const today = dateKey();
     const monthDay = today.slice(5);
 
-    if (monthDay === CONFIG.birthday) return { label: "🎂 생일 한정 행운", tier: "legend", text: CONFIG.birthdayMsg };
-    if (today === CONFIG.seollal)     return { label: "🧧 설날 한정 행운", tier: "legend", text: CONFIG.seollalMsg };
-    if (monthDay === "01-01")         return { label: "🌅 새해 첫 행운",   tier: "daegil", text: CONFIG.newYearMsg };
+    if (monthDay === CONFIG.birthday) {
+      return { badge: "🎂 생일 축하해", label: "HAPPY BIRTHDAY", text: CONFIG.birthdayMsg, foot: "오늘은 온전히 너의 날." };
+    }
+    if (today === CONFIG.seollal) {
+      return { badge: "🧧 설날 덕담 도착", label: "HAPPY NEW YEAR", text: CONFIG.seollalMsg, foot: "올해도 잘 부탁해." };
+    }
+    if (monthDay === "01-01") {
+      return { badge: "🌅 새해 첫 인사", label: "HAPPY NEW YEAR", text: CONFIG.newYearMsg, foot: "2027년의 첫날." };
+    }
     return null;
   })();
-
-  if (specialDay) {
-    $("#event").text(specialDay.label).addClass("show");
-  }
 
 
   /* ---------------------------------------------------------
@@ -180,12 +227,6 @@ $(function () {
 
   // 행운 한 장 뽑기
   function draw() {
-    // 특별한 날이면 그날 첫 뽑기는 한정 메시지
-    if (specialDay && store.get("eventShown") !== dateKey()) {
-      store.set("eventShown", dateKey());
-      return { id: "event", tier: specialDay.tier, text: specialDay.text };
-    }
-
     // 1) 확률로 등급 고르기
     let roll = Math.random() * TIERS.reduce((sum, t) => sum + t.w, 0);
     let tier = TIERS[TIERS.length - 1];
@@ -210,6 +251,7 @@ $(function () {
     current = card;
     const $card = $("#luck");
 
+    $card.addClass("has-card");   // 저장 아이콘 보이기
     replay($card, "flip");
     replay($("#clover"), "spin");
 
@@ -256,6 +298,24 @@ $(function () {
       foot:  MOODS[mood].foot,
     });
   });
+
+  // 특별한 날 배지 → 누르면 그날 메시지
+  if (specialDay) {
+    $("#event")
+      .text(specialDay.badge)
+      .addClass("show")
+      .on("click", function () {
+        haptic();
+        $(this).addClass("opened");      // 한 번 열면 반짝임은 은은하게
+        showCard({
+          label: specialDay.label,
+          theme: "special",
+          tier:  "legend",               // 금빛 테두리
+          text:  specialDay.text,
+          foot:  specialDay.foot,
+        });
+      });
+  }
 
   // NFC로 들어왔으면 자동으로 한 장 뽑기
   if (fromTag) setTimeout(drawLuck, 700);
