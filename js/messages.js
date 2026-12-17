@@ -10,6 +10,7 @@
 /* 기본 설정 */
 const CONFIG = {
   to:   "예빈",              // 받는 사람 이름 (이예빈)
+  toEn: "YEBIN",            // 영문 이름 (생일 카드: HAPPY YEBIN DAY)
   from: "민정",              // 보내는 사람 이름 (김민정)
   birthday: "02-13",         // 생일 (MM-DD) · 2001.02.13
   seollal:  "2027-02-07",    // 2027 설날
