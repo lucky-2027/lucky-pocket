@@ -121,6 +121,11 @@ $(function () {
     return pick;
   }
 
+  // 아이폰·아이패드인지 구분 (최신 아이패드는 Mac처럼 보여서 터치 여부로 함께 확인)
+  const isIOS =
+    /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
   // 진동: 안드로이드는 vibrate, 아이폰(iOS 18+ Safari)은 숨은 스위치로 햅틱
   // ※ 아이폰 햅틱은 '터치하는 그 순간'에만 울려요 (setTimeout 안에서는 무시됨)
   const canVibrate = typeof navigator.vibrate === "function";
@@ -419,15 +424,18 @@ $(function () {
     ctx.fillStyle = "#7C8578";
     ctx.fillText(`${callName(CONFIG.to)}의 행운`, W / 2, 1600);
 
-    // 저장 (아이폰은 공유 시트, 그 외는 다운로드)
+    // 저장
+    //  - 아이폰: 공유 시트 → '이미지 저장'을 눌러야 사진 앱에 들어가요
+    //            (아이폰 Safari는 웹에서 사진 앱에 바로 저장하는 걸 막아둬서 이 방법뿐이에요)
+    //  - 안드로이드 · PC: 바로 다운로드 (안드로이드는 갤러리 · 다운로드 폴더에서 보여요)
     // ※ 알림은 '저장이 끝난 게 확실할 때'만 띄워요
     canvas.toBlob(async (blob) => {
       if (!blob) return;   // 이미지 만들기 실패 → 알림 없음
       const file = new File([blob], "my-luck-2027.png", { type: "image/png" });
 
-      // 1) 공유 시트 (아이폰 · 안드로이드)
+      // 1) 아이폰 → 공유 시트
       //    사용자가 '이미지 저장' 등을 끝까지 눌러야 성공으로 끝나요
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      if (isIOS && navigator.canShare && navigator.canShare({ files: [file] })) {
         try {
           await navigator.share({ files: [file], title: "LUCKY POCKET" });
           toast("이미지를 간직했어요 🍀");   // 공유 시트에서 저장을 마친 경우만
@@ -437,9 +445,9 @@ $(function () {
         return;
       }
 
-      // 2) 공유 시트가 없는 환경 (PC 등) → 파일 다운로드
+      // 2) 안드로이드 · PC (또는 공유 시트가 없는 옛날 아이폰) → 바로 다운로드
       //    브라우저가 성공 여부를 알려주지 않아서 알림은 띄우지 않아요
-      //    (다운로드가 되면 브라우저 자체 다운로드 표시가 떠요)
+      //    (다운로드가 되면 휴대폰 · 브라우저 자체 다운로드 알림이 떠요)
       const url = URL.createObjectURL(blob);
       $("<a>", { href: url, download: file.name })[0].click();
       setTimeout(() => URL.revokeObjectURL(url), 3000);
