@@ -213,13 +213,13 @@ $(function () {
     const monthDay = today.slice(5);
 
     if (monthDay === CONFIG.birthday) {
-      return { badge: "🎂 생일 축하해", label: "HAPPY BIRTHDAY", text: CONFIG.birthdayMsg, foot: "오늘은 온전히 너의 날." };
+      return { badge: "생일 축하해", label: `HAPPY ${CONFIG.toEn || "BIRTH"} DAY`, text: CONFIG.birthdayMsg, foot: "오늘은 온전히 너의 날." };
     }
     if (today === CONFIG.seollal) {
-      return { badge: "🧧 설날 덕담 도착", label: "HAPPY NEW YEAR", text: CONFIG.seollalMsg, foot: "올해도 잘 부탁해." };
+      return { badge: "설날 덕담 도착", label: "HAPPY NEW YEAR", text: CONFIG.seollalMsg, foot: "올해도 잘 부탁해." };
     }
     if (monthDay === "01-01") {
-      return { badge: "🌅 새해 첫 인사", label: "HAPPY NEW YEAR", text: CONFIG.newYearMsg, foot: "2027년의 첫날." };
+      return { badge: "새해 첫 인사", label: "HAPPY NEW YEAR", text: CONFIG.newYearMsg, foot: "2027년의 첫날." };
     }
     return null;
   })();
