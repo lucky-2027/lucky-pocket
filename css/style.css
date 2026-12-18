@@ -113,29 +113,24 @@ h1{font-size:26px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
 /* 워리스톤 */
 .stone-wrap{position:relative;-webkit-user-select:none;user-select:none;display:flex;flex-direction:column;align-items:center;gap:12px;padding:6px 10px 22px}
 .fold-body .stone-desc{padding:0;line-height:1.5;font-size:min(14px, calc((100vw - 70px) / 21.5));white-space:nowrap;color:var(--muted);text-align:center;word-break:keep-all}
+/* 돌멩이 캐릭터: 표정 이미지 4장을 겹쳐 두고 data-face에 맞는 것만 보여줘요 */
 .stone{
-  --w:0;width:168px;height:132px;position:relative;touch-action:none;cursor:grab;margin-top:14px;
-  border-radius:52% 48% 46% 54% / 58% 56% 44% 42%;
-  background:radial-gradient(ellipse at 32% 26%, rgba(255,255,255,.75), transparent 38%),
-             radial-gradient(ellipse at 50% 60%, rgba(255,184,140,calc(var(--w)*.75)), transparent 62%),
-             linear-gradient(160deg,#C4DCC6,#8DB394 70%,#7AA383);
-  box-shadow:inset -6px -9px 16px rgba(40,80,55,.18),0 10px 20px rgba(43,86,64,.16),
-             0 0 calc(var(--w)*40px) rgba(255,170,110,calc(var(--w)*.6));
-  transition:transform .2s;
+  --w:0;position:relative;width:200px;aspect-ratio:440/413;margin-top:6px;
+  touch-action:none;cursor:grab;transform-origin:50% 100%;transition:transform .2s;
+  /* 문지를수록(--w) 주변에 따뜻한 빛이 퍼져요 */
+  filter:drop-shadow(0 6px 8px rgba(43,86,64,.12))
+         drop-shadow(0 0 calc(var(--w)*16px) rgba(255,170,110,calc(var(--w)*.85)));
 }
+.stone img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
+  -webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 .stone.rub{animation:squish .35s ease-in-out infinite alternate}
 .stone.done{animation:hop .6s cubic-bezier(.3,1.6,.5,1)}
-.stone svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.face{opacity:0;transition:opacity .25s}
+.face{opacity:0;transition:opacity .2s}
 .stone[data-face="worry"] .f-worry,.stone[data-face="calm"] .f-calm,
 .stone[data-face="happy"] .f-happy,.stone[data-face="done"] .f-done{opacity:1}
-.blush{opacity:calc(.15 + var(--w)*.85)}
-.sprout{transform-origin:84px 6px;animation:sway 2.4s ease-in-out infinite}
-.stone.rub .sprout{animation-duration:.5s}
 .heart{position:absolute;font-size:18px;pointer-events:none;animation:heartUp 1.4s ease-out forwards}
 @keyframes squish{0%{transform:scale(1.03,.97) rotate(-2deg)}100%{transform:scale(.97,1.03) rotate(2deg)}}
 @keyframes hop{0%{transform:translateY(0)}40%{transform:translateY(-18px) scale(1.04)}100%{transform:none}}
-@keyframes sway{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
 @keyframes heartUp{0%{opacity:0;transform:translateY(0) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translateY(-70px) scale(1.1)}}
 .meter{width:170px;height:5px;border-radius:9px;background:var(--chip);overflow:hidden}
 .meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--leaf),var(--gold));transition:width .15s}
