@@ -7,7 +7,7 @@
 <meta name="format-detection" content="telephone=no">
 <title>LUCKY POCKET</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="css/style.css?v=8">
+<link rel="stylesheet" href="css/style.css?v=9">
 </head>
 <body>
 <main>
@@ -47,36 +47,10 @@
       <div class="stone-wrap">
         <p class="stone-desc">걱정되는 일을 떠올리면서 돌멩이를 살살 문질러 줘.</p>
         <div class="stone" id="stone" data-face="worry" role="button" aria-label="워리스톤">
-          <svg viewBox="0 0 168 132" aria-hidden="true">
-            <g class="sprout">
-              <path d="M84 8 Q85 -2 84 -6" stroke="#4E8A5E" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-              <path d="M84 -4 C76 -10 70 -6 72 -1 C75 2 81 0 84 -4Z" fill="#5E9B6C"/>
-              <path d="M84 -4 C92 -10 98 -6 96 -1 C93 2 87 0 84 -4Z" fill="#6FAE7C"/>
-            </g>
-            <ellipse class="blush" cx="47" cy="78" rx="11" ry="6.5" fill="#F4A3A3"/>
-            <ellipse class="blush" cx="121" cy="78" rx="11" ry="6.5" fill="#F4A3A3"/>
-            <g fill="none" stroke="#2C3F33" stroke-width="3.2" stroke-linecap="round">
-              <g class="face f-worry">
-                <path d="M52 52 L66 46"/><path d="M116 52 L102 46"/>
-                <circle cx="61" cy="63" r="4.6" fill="#2C3F33" stroke="none"/><circle cx="107" cy="63" r="4.6" fill="#2C3F33" stroke="none"/>
-                <path d="M74 83 Q79 78 84 83 Q89 88 94 83"/>
-              </g>
-              <g class="face f-calm">
-                <circle cx="61" cy="63" r="4.8" fill="#2C3F33" stroke="none"/><circle cx="107" cy="63" r="4.8" fill="#2C3F33" stroke="none"/>
-                <circle cx="62.6" cy="61.4" r="1.5" fill="#fff" stroke="none"/><circle cx="108.6" cy="61.4" r="1.5" fill="#fff" stroke="none"/>
-                <path d="M77 79 Q84 85 91 79"/>
-              </g>
-              <g class="face f-happy">
-                <path d="M54 66 Q61 57 68 66"/><path d="M100 66 Q107 57 114 66"/>
-                <path d="M76 78 Q84 87 92 78"/>
-              </g>
-              <g class="face f-done">
-                <path d="M54 66 Q61 57 68 66"/><path d="M100 66 Q107 57 114 66"/>
-                <path d="M74 76 Q84 92 94 76 Z" fill="#2C3F33"/>
-                <path d="M79 82 Q84 88 89 82" stroke="#F08A8A" stroke-width="3"/>
-              </g>
-            </g>
-          </svg>
+          <img class="face f-worry" src="assets/stone-worry.webp" alt="" draggable="false">
+          <img class="face f-calm"  src="assets/stone-calm.webp"  alt="" draggable="false">
+          <img class="face f-happy" src="assets/stone-happy.webp" alt="" draggable="false">
+          <img class="face f-done"  src="assets/stone-done.webp"  alt="" draggable="false">
         </div>
         <div class="meter"><i id="stoneMeter"></i></div>
         <p class="stone-msg" id="stoneMsg">돌멩이가 걱정이 많아 보여요.</p>
