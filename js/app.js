@@ -38,10 +38,11 @@ $(function () {
   // 카드 테마 (위쪽 라벨 · 이미지 저장할 때 쓰는 색)
   const THEMES = {
     luck:   { label: "TODAY'S LUCK",     bg: "#F5F8F0", line: "#DCE5D3", accent: "#3F7656" },
-    stage:  { label: "BEFORE THE STAGE", bg: "#F8F2ED", line: "#EADDD2", accent: "#9A6650" },
+    sleep:  { label: "SWEET DREAMS", bg: "#EFF0F7", line: "#D9DCEB", accent: "#56608F" },
     tired:  { label: "TAKE A BREATH",    bg: "#F0F4F3", line: "#D9E3E1", accent: "#4C7175" },
     praise: { label: "COMPLIMENT",       bg: "#F7F5EA", line: "#E6E1C8", accent: "#7F7642" },
     jujeop: { label: "JUJEOP",           bg: "#F7F0F1", line: "#E8D7DB", accent: "#93596A" },
+    night:  { label: "GOOD NIGHT",       bg: "#F6F1EA", line: "#E6DACB", accent: "#8A6448" },
     special:{ label: "SPECIAL DAY",      bg: "#FBF6E4", line: "#E9D9A6", accent: "#9C7A1E" },
   };
 
@@ -54,10 +55,20 @@ $(function () {
        ?date=2027-02-13   그 날짜인 것처럼 동작 (생일·설날·1월 1일 테스트)
        ?reset             이 폰에 저장된 기록(본 문장·태그 횟수 등) 초기화
        ?taps=99           태그 횟수를 99로 맞춤 → 다음 ?tap 이 100번째
+       ?night             낮에도 밤 모드(하루 마무리 한마디)로 보기 · ?day 는 반대
        여러 개 같이 쓰기: ?date=2027-02-13&reset
      --------------------------------------------------------- */
   const params = new URLSearchParams(location.search);
   const testDate = /^\d{4}-\d{2}-\d{2}$/.test(params.get("date") || "") ? params.get("date") : null;
+
+  // 밤 모드: 밤 9시 ~ 새벽 5시에는 '오늘의 행운' 대신 '하루 마무리 한마디'
+  const NIGHT_FROM = 21, NIGHT_TO = 5;
+  const isNight = (() => {
+    if (typeof NIGHT === "undefined" || params.has("day")) return false;
+    if (params.has("night")) return true;
+    const h = new Date().getHours();
+    return h >= NIGHT_FROM || h < NIGHT_TO;
+  })();
 
   // 오늘 날짜 (테스트 날짜가 있으면 그 날짜)
   function now() {
@@ -273,7 +284,19 @@ $(function () {
     }
   }
 
+  function drawNight() {
+    showCard({
+      label: THEMES.night.label,
+      theme: "night",
+      tier:  "",
+      text:  pickNew("night", NIGHT.list),
+      foot:  NIGHT.foot,
+    });
+    $("#drawBtn").text("한마디 더 🌙");
+  }
+
   function drawLuck() {
+    if (isNight) return drawNight();
     const pick = draw();
     showCard({
       label: THEMES.luck.label,
@@ -285,13 +308,22 @@ $(function () {
     $("#drawBtn").text("행운 한 번 더 🍀");
   }
 
-  // 오늘의 행운 뽑기 버튼
+  // 밤에는 버튼 이름·색도 밤 모드로
+  if (isNight) {
+    $("#drawBtn").text("오늘 하루 마무리 🌙").addClass("night");
+    $("#luck").attr("data-theme", "night");
+    $("#label").text(THEMES.night.label);
+    $("#msg").html("오늘 하루는<br>어땠어?");
+    $("#foot").text(NIGHT.foot);
+  }
+
+  // 오늘의 행운 뽑기 버튼 (밤에는 하루 마무리 한마디)
   $("#drawBtn").on("click", () => {
     haptic();
     drawLuck();
   });
 
-  // 무대 오르기 전 · 조금 지친 날 · 오늘의 칭찬 버튼
+  // 오늘의 칭찬 · 조금 지친 날 · 잠이 잘 안 올 때 · 오늘의 주접 버튼
   $("[data-mood]").on("click", function () {
     const mood = $(this).data("mood");
     haptic();
