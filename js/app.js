@@ -38,11 +38,11 @@ $(function () {
   // 카드 테마 (위쪽 라벨 · 이미지 저장할 때 쓰는 색)
   const THEMES = {
     luck:   { label: "TODAY'S LUCK",     bg: "#F5F8F0", line: "#DCE5D3", accent: "#3F7656" },
-    sleep:  { label: "SWEET DREAMS", bg: "#EFF0F7", line: "#D9DCEB", accent: "#56608F" },
+    sleep:  { label: "SWEET DREAMS",     bg: "#EFF0F7", line: "#D9DCEB", accent: "#56608F" },
     tired:  { label: "TAKE A BREATH",    bg: "#F0F4F3", line: "#D9E3E1", accent: "#4C7175" },
     praise: { label: "COMPLIMENT",       bg: "#F7F5EA", line: "#E6E1C8", accent: "#7F7642" },
     jujeop: { label: "JUJEOP",           bg: "#F7F0F1", line: "#E8D7DB", accent: "#93596A" },
-    night:  { label: "GOOD NIGHT",       bg: "#F6F1EA", line: "#E6DACB", accent: "#8A6448" },
+    night:  { label: "DAY CLEAR",        bg: "#E9EBF4", line: "#CDD2E6", accent: "#34395A" },
     special:{ label: "SPECIAL DAY",      bg: "#FBF6E4", line: "#E9D9A6", accent: "#9C7A1E" },
   };
 
@@ -313,7 +313,7 @@ $(function () {
     $("#drawBtn").text("오늘 하루 마무리 🌙").addClass("night");
     $("#luck").attr("data-theme", "night");
     $("#label").text(THEMES.night.label);
-    $("#msg").html("오늘 하루는<br>어땠어?");
+    $("#msg").html("오늘 하루는 어땠어?");
     $("#foot").text(NIGHT.foot);
   }
 
@@ -334,6 +334,8 @@ $(function () {
       text:  pickNew(mood, MOODS[mood].list),
       foot:  MOODS[mood].foot,
     });
+    // 다른 버튼을 누르면 메인 버튼 이름을 처음대로
+    $("#drawBtn").text(isNight ? "오늘 하루 마무리 🌙" : "오늘의 행운 뽑기 🍀");
   });
 
   // 특별한 날 배지 → 누르면 그날 메시지
@@ -366,17 +368,20 @@ $(function () {
   // 긴 문장을 폭에 맞게 여러 줄로 나누기
   function wrapLines(ctx, text, maxWidth) {
     const lines = [];
-    let line = "";
-    $.each(text.split(" "), (i, word) => {
-      const test = line ? line + " " + word : word;
-      if (ctx.measureText(test).width > maxWidth && line) {
-        lines.push(line);
-        line = word;
-      } else {
-        line = test;
-      }
+    text.split("\n").forEach((paragraph) => {
+      let line = "";
+      $.each(paragraph.split(" "), (i, word) => {
+        const test = line ? line + " " + word : word;
+        if (ctx.measureText(test).width > maxWidth && line) {
+          lines.push(line);
+          line = word;
+        } else {
+          line = test;
+        }
+      });
+      if (line) lines.push(line);
+      else if (!paragraph) lines.push("");
     });
-    if (line) lines.push(line);
     return lines;
   }
 
@@ -434,12 +439,12 @@ $(function () {
     ctx.fillStyle = theme.accent;
     ctx.fillText(current.label, cx + 60, cy + 90);
     ctx.textAlign = "right";
-    ctx.fillStyle = "#7C8578";
+    ctx.fillStyle = theme.sub || "#7C8578";
     ctx.fillText(dateKey(), cx + cw - 60, cy + 90);
 
     // 문장
     ctx.textAlign = "center";
-    ctx.fillStyle = "#1F3328";
+    ctx.fillStyle = theme.text || "#1F3328";
     ctx.font = `700 58px ${FONT}`;
     const lines = wrapLines(ctx, fill(current.text), 680);
     const lineHeight = 88;
