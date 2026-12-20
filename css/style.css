@@ -52,13 +52,14 @@ h1{font-size:26px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
 .msg.small{font-size:19px}
 .foot{text-align:center;font-size:12px;color:var(--t-accent);transition:color .4s}
 
-/* 테마별 색: 오늘의 행운 / 무대 오르기 전 / 조금 지친 날 / 오늘의 칭찬 */
+/* 테마별 색: 오늘의 행운 / 잠이 잘 안 올 때 / 조금 지친 날 / 오늘의 칭찬 / 오늘의 주접 / 밤 / 특별한 날 */
 #label{color:var(--t-accent);font-weight:700;transition:color .4s}
 .luck[data-theme="luck"]  {--t-bg:#F5F8F0;--t-line:#DCE5D3;--t-accent:#3F7656}
-.luck[data-theme="stage"] {--t-bg:#F8F2ED;--t-line:#EADDD2;--t-accent:#9A6650}
+.luck[data-theme="sleep"] {--t-bg:#EFF0F7;--t-line:#D9DCEB;--t-accent:#56608F}
 .luck[data-theme="tired"] {--t-bg:#F0F4F3;--t-line:#D9E3E1;--t-accent:#4C7175}
 .luck[data-theme="praise"]{--t-bg:#F7F5EA;--t-line:#E6E1C8;--t-accent:#7F7642}
 .luck[data-theme="jujeop"]{--t-bg:#F7F0F1;--t-line:#E8D7DB;--t-accent:#93596A}
+.luck[data-theme="night"] {--t-bg:#F6F1EA;--t-line:#E6DACB;--t-accent:#8A6448}
 .luck[data-theme="special"]{--t-bg:#FBF6E4;--t-line:#E9D9A6;--t-accent:#9C7A1E}
 
 /* 등급별 */
@@ -82,7 +83,7 @@ h1{font-size:26px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
   transition:transform .12s, background .2s;
 }
 .chip:active{transform:scale(.97);background:var(--chip-2)}
-.chip[data-mood="stage"] {background:#EFE2D8;color:#86533F}
+.chip[data-mood="sleep"] {background:#E3E5F1;color:#4A5384}
 .chip[data-mood="tired"] {background:#DFE9E7;color:#3E5F63}
 .chip[data-mood="praise"]{background:#ECE8D3;color:#6B6332}
 .chip[data-mood="jujeop"]{background:#EFE1E4;color:#7E4656}
@@ -160,3 +161,7 @@ footer{text-align:center;margin-top:34px;font-size:12px;color:var(--muted);line-
 @keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
 @keyframes shimmer{0%{background-position:0 0,0% 50%}100%{background-position:0 0,300% 50%}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* 밤 모드 버튼 (밤 9시 ~ 새벽 5시) */
+.primary.night{background:#34395A;box-shadow:0 6px 16px rgba(52,57,90,.25)}
+.primary.night:active{background:#2A2E4A}
