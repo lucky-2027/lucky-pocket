@@ -61,8 +61,8 @@ $(function () {
   const params = new URLSearchParams(location.search);
   const testDate = /^\d{4}-\d{2}-\d{2}$/.test(params.get("date") || "") ? params.get("date") : null;
 
-  // 밤 모드: 밤 9시 ~ 새벽 5시에는 '오늘의 행운' 대신 '하루 마무리 한마디'
-  const NIGHT_FROM = 21, NIGHT_TO = 5;
+  // 밤 모드: 밤 10시 ~ 새벽 1시에는 '오늘의 행운' 대신 '하루 마무리 한마디'
+  const NIGHT_FROM = 22, NIGHT_TO = 1;
   const isNight = (() => {
     if (typeof NIGHT === "undefined" || params.has("day")) return false;
     if (params.has("night")) return true;
