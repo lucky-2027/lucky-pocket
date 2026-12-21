@@ -17,6 +17,7 @@ const CONFIG = {
   milestone: 100,            // N번째 태그 때 숨은 편지
 
   letterImage: "assets/letter.webp?v=2", // 손글씨 편지 이미지 (없애려면 "" 로)
+  letterToImage: "assets/letter-to.webp", // 편지 맨 위 손글씨 "To. 예빈" (없애려면 "" 로)
   letter:   // 이미지가 안 보일 때 대신 나오는 글 + 화면낭독용
 `누군가에게 응원을 전하는 만큼, 너에게도 많은 응원과 행복이 돌아오는 한 해가 되기를. 다칠 일 없고, 웃을 일은 많고, 모든 무대가 즐거웠으면 좋겠어. 그리고 생각지도 못한 행운도 종종 찾아오기를!`,
 
