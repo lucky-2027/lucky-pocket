@@ -145,7 +145,7 @@ h1{font-size:26px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
 @keyframes heartUp{0%{opacity:0;transform:translateY(0) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translateY(-70px) scale(1.1)}}
 .meter{width:170px;height:5px;border-radius:9px;background:var(--chip);overflow:hidden}
 .meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--leaf),var(--gold));transition:width .15s}
-.fold-body .stone-msg{padding:0;line-height:1.5;font-size:14px;font-weight:600;text-align:center;min-height:42px;word-break:keep-all}
+.fold-body .stone-msg{padding:0;line-height:1.5;font-size:14px;font-weight:600;text-align:center;min-height:42px;word-break:keep-all;white-space:pre-line}
 /* 다 문질렀을 때: 돌멩이 말풍선 */
 .stone.done ~ .meter{display:none}
 .fold-body .stone-msg.said{
