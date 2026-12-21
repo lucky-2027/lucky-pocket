@@ -506,7 +506,12 @@ $(function () {
   if (CONFIG.letterImage) {
     // 손편지 종이: 줄 노트 + 마스킹테이프 + 직접 쓴 손글씨 이미지
     const $paper = $("<div>", { class: "letter-paper" });
-    $("<p>", { class: "letter-tag", text: "12월 어느날, 쓴 편지" }).appendTo($letterBody);
+    $("<p>", { class: "letter-tag", text: "12월 어느날, 쓴 손편지" }).appendTo($letterBody);
+    if (CONFIG.letterToImage) {
+      $("<img>", { class: "letter-to", src: CONFIG.letterToImage, alt: fill("To. {name}"), decoding: "async" })
+        .on("error", function () { $(this).remove(); })
+        .appendTo($paper);
+    }
     $("<div>", { class: "letter-lines" })
       .append($("<img>", {
         class:    "letter-img",
