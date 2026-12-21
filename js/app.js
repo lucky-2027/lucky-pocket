@@ -366,11 +366,12 @@ $(function () {
      --------------------------------------------------------- */
 
   // 긴 문장을 폭에 맞게 여러 줄로 나누기
+  // 문구 안의 \n 은 그 자리에서 줄바꿈, 나머지는 카드 폭에 맞춰 자동 줄바꿈
   function wrapLines(ctx, text, maxWidth) {
     const lines = [];
     text.split("\n").forEach((paragraph) => {
       let line = "";
-      $.each(paragraph.split(" "), (i, word) => {
+      paragraph.split(" ").forEach((word) => {
         const test = line ? line + " " + word : word;
         if (ctx.measureText(test).width > maxWidth && line) {
           lines.push(line);
@@ -379,8 +380,7 @@ $(function () {
           line = test;
         }
       });
-      if (line) lines.push(line);
-      else if (!paragraph) lines.push("");
+      lines.push(line);
     });
     return lines;
   }
@@ -504,14 +504,18 @@ $(function () {
   }
 
   if (CONFIG.letterImage) {
-    $("<img>", {
-      class:    "letter-img",
-      src:      CONFIG.letterImage,
-      alt:      fill(CONFIG.letter),
-      decoding: "async",
-    })
-      .on("error", showLetterText)   // 이미지가 안 불러와지면 글자로
-      .appendTo($letterBody);
+    // 손편지 종이: 줄 노트 + 마스킹테이프 + 직접 쓴 손글씨 이미지
+    const $paper = $("<div>", { class: "letter-paper" });
+    $("<p>", { class: "letter-tag", text: "12월 어느날, 쓴 편지" }).appendTo($letterBody);
+    $("<div>", { class: "letter-lines" })
+      .append($("<img>", {
+        class:    "letter-img",
+        src:      CONFIG.letterImage,
+        alt:      fill(CONFIG.letter),
+        decoding: "async",
+      }).on("error", showLetterText))   // 이미지가 안 불러와지면 글자로
+      .appendTo($paper);
+    $paper.appendTo($letterBody);
   } else {
     showLetterText();
   }
