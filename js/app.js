@@ -539,6 +539,13 @@ $(function () {
   const $stoneMsg = $("#stoneMsg");
   const $stoneWrap = $stone.parent();
 
+  // 문지르는 동안 손가락을 따라다니는 손바닥
+  const $hand = $("<span>", { class: "rub-hand", text: "🫳", "aria-hidden": "true" }).appendTo($stoneWrap);
+  function moveHand(e) {
+    const box = $stoneWrap[0].getBoundingClientRect();
+    $hand.css({ left: e.clientX - box.left + "px", top: e.clientY - box.top + "px" });
+  }
+
   let rubbed = 0;          // 지금까지 문지른 거리
   let lastPoint = null;    // 직전 손가락 위치
   let finished = false;    // 다 문질렀는지
@@ -580,6 +587,7 @@ $(function () {
     finished = true;
     justFinished = true;
     lastPoint = null;
+    $hand.removeClass("on");
     $stone.removeClass("rub").addClass("done");
     setFace("done");
     $stoneMsg.text(fill(pickNew("stone", STONE_DONE)));
@@ -594,10 +602,13 @@ $(function () {
     lastPoint = { x: e.clientX, y: e.clientY };
     this.setPointerCapture(e.pointerId);
     $stone.addClass("rub");
+    moveHand(e);
+    $hand.addClass("on");
   });
 
   $stone.on("pointermove", function (e) {
     if (!lastPoint || finished) return;
+    moveHand(e);
 
     rubbed += Math.hypot(e.clientX - lastPoint.x, e.clientY - lastPoint.y);
     lastPoint = { x: e.clientX, y: e.clientY };
@@ -612,15 +623,16 @@ $(function () {
       $stoneMsg.text("천천히, 걱정을 하나씩 떠올리면서…");
     } else if (ratio < 0.7) {
       setFace("calm");
-      $stoneMsg.text("돌멩이 표정이 조금 풀렸어요.");
+      $stoneMsg.text("찰리브라운 표정이 조금 풀렸어요.");
     } else {
       setFace("happy");
-      $stoneMsg.text("기분 좋아하고 있어요. 조금만 더!");
+      $stoneMsg.text("찰리브라운이 손을 흔들어요. 조금만 더!");
     }
   });
 
   $stone.on("pointerup pointercancel", () => {
     lastPoint = null;
+    $hand.removeClass("on");
     $stone.removeClass("rub");
     if (justFinished) {          // 아이폰 햅틱은 손 떼는 순간에
       justFinished = false;
