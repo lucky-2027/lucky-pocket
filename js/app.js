@@ -53,8 +53,7 @@ $(function () {
   /* ---------------------------------------------------------
      1-1. 테스트용 주소 옵션 (만드는 사람 확인용, 받는 사람은 쓸 일 없어요)
        ?date=2027-02-13   그 날짜인 것처럼 동작 (생일·설날·1월 1일 테스트)
-       ?reset             이 폰에 저장된 기록(본 문장·태그 횟수 등) 초기화
-       ?taps=99           태그 횟수를 99로 맞춤 → 다음 ?tap 이 100번째
+       ?reset             이 폰에 저장된 기록(본 문장 등) 초기화
        ?night             낮에도 밤 모드(하루 마무리 한마디)로 보기 · ?day 는 반대
        여러 개 같이 쓰기: ?date=2027-02-13&reset
      --------------------------------------------------------- */
@@ -188,22 +187,12 @@ $(function () {
     } catch (e) {}
   }
 
-  // 테스트: 태그 횟수 맞추기
-  if (params.has("taps")) {
-    store.set("taps", parseInt(params.get("taps"), 10) || 0);
-  }
-
+  // 키링을 대서 들어왔는지 (들어오면 행운 카드를 자동으로 뽑아요)
   const fromTag = params.has("tap");
-  let taps = store.get("taps", 0);
 
-  if (fromTag) {
-    taps += 1;
-    store.set("taps", taps);
-  }
-
-  // 한 번만 처리할 옵션(tap · reset · taps)은 주소에서 지워요
-  // → 새로고침해도 중복으로 세지 않게. 테스트 날짜(date)는 남겨둬요
-  if (fromTag || params.has("reset") || params.has("taps")) {
+  // 한 번만 처리할 옵션(tap · reset)은 주소에서 지워요
+  // → 새로고침해도 다시 자동으로 뽑히지 않게. 테스트 날짜(date)는 남겨둬요
+  if (fromTag || params.has("reset")) {
     const keep = testDate ? "?date=" + testDate : "";
     history.replaceState(null, "", location.pathname + keep);
   }
@@ -645,22 +634,5 @@ $(function () {
     haptic();
   });
 
-
-  /* ---------------------------------------------------------
-     9. 태그 횟수 + 100번째 태그 비밀 메시지
-     --------------------------------------------------------- */
-  $("#tapCount").text(taps ? `지금까지 ${taps}번 태그했어요` : "");
-
-  if (fromTag && taps === CONFIG.milestone) {
-    setTimeout(() => {
-      showCard({
-        label: "SECRET",
-        theme: "luck",
-        tier:  "legend",
-        text:  CONFIG.milestoneMsg.replaceAll("{n}", taps),
-        foot:  "앞으로도 계속 따라갈게.",
-      });
-    }, 2600);
-  }
 
 });
