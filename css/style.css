@@ -140,7 +140,7 @@ h1{font-size:26px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
 .stone[data-face="worry"] .f-worry,.stone[data-face="calm"] .f-calm,
 .stone[data-face="happy"] .f-happy,.stone[data-face="done"] .f-done{opacity:1}
 /* 문지르는 손바닥 (손가락보다 살짝 위에 떠서 가려지지 않게) */
-.rub-hand{position:absolute;left:0;top:0;z-index:3;font-size:46px;line-height:1;pointer-events:none;
+.rub-hand{position:absolute;left:0;top:0;z-index:3;font-size:66px;line-height:1;pointer-events:none;
   opacity:0;transform:translate(-50%,-95%) scale(.6);transition:opacity .15s,transform .15s;
   filter:drop-shadow(0 4px 6px rgba(43,86,64,.18))}
 .rub-hand.on{opacity:1;transform:translate(-50%,-95%) scale(1);animation:pat .28s ease-in-out infinite alternate}
