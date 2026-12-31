@@ -635,4 +635,75 @@ $(function () {
   });
 
 
+
+  /* ---------- 추천 플레이리스트 ---------- */
+  if (typeof PLAYLIST !== "undefined" && PLAYLIST.length) {
+    let pt = 0, ps = 0;
+    try {
+      const saved = JSON.parse(localStorage.getItem("lp_music") || "null");
+      if (saved && PLAYLIST[saved.t] && PLAYLIST[saved.t].songs[saved.s]) { pt = saved.t; ps = saved.s; }
+    } catch (e) {}
+    const pad = n => String(n).padStart(2, "0");
+    const ytSearch = s => "https://www.youtube.com/results?search_query=" + encodeURIComponent(s[0] + " " + s[1]);
+
+    function renderChips() {
+      $("#plChips").empty();
+      PLAYLIST.forEach((pl, i) => {
+        $("<button>", { type: "button", class: "pl-chip" + (i === pt ? " on" : ""), text: pl.theme })
+          .on("click", () => { if (i === pt) return; pt = i; ps = 0; swap(); haptic(); })
+          .appendTo("#plChips");
+      });
+    }
+    function renderList() {
+      const $l = $("#plList").empty();
+      PLAYLIST[pt].songs.forEach((s, i) => {
+        $("<li>").toggleClass("on", i === ps)
+          .append($("<b>").text(pad(i + 1)), $("<div>").text(s[0] + " · ").append($("<em>").text(s[1])), $("<span>").text(i === ps ? "▶ 재생 중" : ""))
+          .on("click", () => { if (i === ps) return; ps = i; swap(); haptic(); })
+          .appendTo($l);
+      });
+    }
+    const CD_COLORS = {
+      blue:   ["#D9E6F2", "#B9CDE3", "#3D5A78", "rgba(60,90,130,.2)"],
+      pink:   ["#FBE3EA", "#F2BFCD", "#9A3F5C", "rgba(170,70,100,.2)"],
+      green:  ["#E2F1E5", "#B5DABF", "#2F6A47", "rgba(47,106,71,.2)"],
+      yellow: ["#FCF1CF", "#F3D98B", "#8A6A10", "rgba(160,120,30,.2)"],
+      purple: ["#ECE6F6", "#CDBFE8", "#55497F", "rgba(85,64,122,.2)"],
+      peach:  ["#FCE8DA", "#F4C6A8", "#9A5A34", "rgba(150,80,50,.2)"],
+    };
+    const CD_ORDER = ["blue", "purple", "pink", "green", "yellow", "peach"];
+    function cdColor() {
+      const c = CD_COLORS[PLAYLIST[pt].color] || CD_COLORS[CD_ORDER[pt % CD_ORDER.length]];
+      $("#cdStage").css({ "--cd1": c[0], "--cd2": c[1], "--cdt": c[2], "--cds": c[3] });
+    }
+    function renderNow() {
+      cdColor();
+      const s = PLAYLIST[pt].songs[ps];
+      $("#cdTitle, #nowT").text(s[0]);
+      $("#cdArtist, #nowA").text(s[1]);
+      $("#nowNote").text(s[3] || "").toggle(!!s[3]);
+      $("#nowVideo").attr("href", s[2] || "#").toggle(!!s[2]);
+      $(".now-extra").toggle(!!(s[2] || s[3]));
+      $("#nowK").text(PLAYLIST[pt].theme + " · " + pad(ps + 1));
+      $("#ytBtn").attr("href", ytSearch(s));
+      try { localStorage.setItem("lp_music", JSON.stringify({ t: pt, s: ps })); } catch (e) {}
+    }
+    function render() { renderChips(); renderList(); renderNow(); }
+    function swap() {
+      const $st = $("#cdStage").removeClass("spin").addClass("swap");
+      setTimeout(() => { render(); $st.removeClass("swap"); }, 300);
+    }
+    render();
+
+    $("#cdStage").on("click", () => {
+      ps = (ps + 1) % PLAYLIST[pt].songs.length;
+      swap(); haptic();
+    });
+    $("#ytBtn").on("click", () => { $("#cdStage").addClass("spin"); });
+    $("#musicRow").on("click", () => {
+      $("#musicFold").toggleClass("open");
+      haptic();
+    });
+  }
+
 });
